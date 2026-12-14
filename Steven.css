@@ -1,0 +1,784 @@
+
+/* ==========================================
+   WIKIPEDIA-INSPIRED BIOGRAPHY DESIGN
+   Steven LionCruz
+========================================== */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Linux+Libertine:wght@400;700&family=Arial&display=swap');
+
+
+/* GLOBAL SETTINGS */
+
+:root {
+    --wiki-blue: #0645ad;
+    --wiki-visited: #0b0080;
+    --wiki-text: #202122;
+    --wiki-muted: #54595d;
+    --wiki-border: #a2a9b1;
+    --wiki-light-border: #c8ccd1;
+    --wiki-background: #ffffff;
+    --wiki-box: #f8f9fa;
+    --wiki-heading: Georgia, 'Times New Roman', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    background: var(--wiki-background);
+    color: var(--wiki-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.wiki-header {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 35px;
+    gap: 25px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--wiki-light-border);
+}
+.wiki-logo-img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    border: none;
+    flex-shrink: 0;
+}
+
+.wiki-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #202122;
+}
+
+
+.wiki-symbol {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #72777d;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #54595d;
+}
+
+.wiki-name {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.wiki-tagline {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: var(--wiki-muted);
+}
+
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    max-width: 450px;
+    width: 40%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 9px 12px;
+
+    border: 1px solid #72777d;
+    border-right: none;
+
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border: 1px solid var(--wiki-blue);
+}
+
+.search-box button {
+    padding: 9px 16px;
+
+    border: 1px solid #72777d;
+    background: #f8f9fa;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #eaecf0;
+}
+
+.header-links {
+    display: flex;
+    gap: 20px;
+}
+
+.header-links a {
+    color: var(--wiki-blue);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   PAGE LAYOUT
+========================================== */
+
+.page-layout {
+    display: grid;
+
+    grid-template-columns: 190px minmax(0, 1fr) 290px;
+
+    gap: 28px;
+
+    max-width: 1550px;
+    margin: 0 auto;
+
+    padding: 25px 30px;
+}
+
+
+/* ==========================================
+   LEFT SIDEBAR
+========================================== */
+
+.sidebar {
+    padding-top: 35px;
+    position: sticky;
+    top: 20px;
+    align-self: start;
+}
+
+.sidebar-title {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--wiki-light-border);
+}
+
+.side-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.side-navigation a {
+    padding: 6px 9px;
+
+    color: var(--wiki-blue);
+    text-decoration: none;
+
+    font-size: 13px;
+    border-left: 2px solid transparent;
+}
+
+.side-navigation a:hover {
+    background: #f8f9fa;
+    text-decoration: underline;
+}
+
+.side-navigation a.active {
+    color: var(--wiki-text);
+    font-weight: bold;
+    border-left: 2px solid #72777d;
+}
+
+.sidebar-note {
+    margin-top: 40px;
+    padding-top: 12px;
+    border-top: 1px solid var(--wiki-light-border);
+
+    font-size: 12px;
+    color: var(--wiki-muted);
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    min-width: 0;
+}
+
+article {
+    width: 100%;
+}
+
+.article-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--wiki-light-border);
+    padding: 10px 0;
+    margin-bottom: 20px;
+
+    font-size: 13px;
+}
+
+.tabs-left,
+.tabs-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.article-tabs a {
+    color: var(--wiki-blue);
+    text-decoration: none;
+    padding-bottom: 9px;
+}
+
+.article-tabs a.selected {
+    color: var(--wiki-text);
+    font-weight: bold;
+    border-bottom: 2px solid #202122;
+}
+
+.tabs-right {
+    color: var(--wiki-muted);
+}
+
+
+/* ==========================================
+   ARTICLE TITLE
+========================================== */
+
+.article-heading h1 {
+    font-family: var(--wiki-heading);
+    font-weight: normal;
+    font-size: 34px;
+    line-height: 1.2;
+
+    margin: 20px 0 7px;
+    color: #202122;
+}
+
+.article-subtitle {
+    color: var(--wiki-muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+article > hr {
+    border: none;
+    border-top: 1px solid var(--wiki-border);
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   PARAGRAPHS
+========================================== */
+
+article p {
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.lead {
+    font-size: 14px;
+}
+
+article b,
+article strong {
+    color: #202122;
+}
+
+
+/* ==========================================
+   LINKS
+========================================== */
+
+article a {
+    color: var(--wiki-blue);
+    text-decoration: none;
+}
+
+article a:visited {
+    color: var(--wiki-visited);
+}
+
+article a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   HEADINGS
+========================================== */
+
+article section {
+    scroll-margin-top: 20px;
+    margin-top: 30px;
+}
+
+article h2 {
+    font-family: var(--wiki-heading);
+    font-size: 23px;
+    font-weight: normal;
+    line-height: 1.4;
+
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid var(--wiki-border);
+}
+
+article h3 {
+    font-family: var(--wiki-heading);
+    font-size: 18px;
+    font-weight: normal;
+
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================
+   TABLE OF CONTENTS
+========================================== */
+
+.toc {
+    display: table;
+
+    min-width: 270px;
+    max-width: 100%;
+
+    margin: 25px 0;
+    padding: 12px 25px;
+
+    background: var(--wiki-box);
+    border: 1px solid var(--wiki-light-border);
+}
+
+.toc-heading {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.toc-heading span {
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 10px;
+}
+
+.toc ol {
+    padding-left: 25px;
+}
+
+.toc li {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.toc a {
+    color: var(--wiki-blue);
+}
+
+
+/* ==========================================
+   RIGHT INFOBOX
+========================================== */
+
+.infobox {
+    width: 100%;
+
+    background: var(--wiki-box);
+    border: 1px solid var(--wiki-light-border);
+
+    padding: 10px;
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.infobox-title {
+    font-family: var(--wiki-heading);
+    font-size: 19px;
+    font-weight: bold;
+
+    text-align: center;
+    padding: 9px 5px 13px;
+}
+
+.infobox-photo {
+    display: block;
+
+    width: 100%;
+    max-width: 245px;
+
+    max-height: 330px;
+    object-fit: cover;
+
+    margin: 0 auto;
+
+    border: 1px solid var(--wiki-light-border);
+    padding: 3px;
+    background: white;
+}
+
+.photo-caption {
+    color: var(--wiki-muted);
+    font-size: 12px;
+    margin: 6px 0 15px;
+}
+
+.infobox-section {
+    background: #eaecf0;
+
+    padding: 7px;
+    margin: 12px 0 5px;
+
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* INFOBOX TABLE */
+
+.infobox table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.infobox th,
+.infobox td {
+    padding: 7px 5px;
+    border-top: 1px solid #eaecf0;
+
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.infobox th {
+    width: 42%;
+    font-weight: bold;
+}
+
+.infobox td {
+    width: 58%;
+}
+
+.mobile-infobox {
+    display: none;
+}
+
+.right-sidebar {
+    padding-top: 85px;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   FAITH TAGS
+========================================== */
+
+.faith-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.faith-tags span {
+    padding: 6px 10px;
+
+    background: var(--wiki-box);
+    border: 1px solid var(--wiki-light-border);
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   PERSONAL PHILOSOPHY
+========================================== */
+
+#philosophy blockquote {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+
+    padding: 15px 20px;
+    margin: 20px 0;
+
+    background: var(--wiki-box);
+    border-left: 3px solid #72777d;
+}
+
+.motto {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   REFERENCES
+========================================== */
+
+.references-list {
+    padding-left: 30px;
+}
+
+.references-list li {
+    margin: 8px 0;
+}
+
+.disclaimer {
+    background: var(--wiki-box);
+    border: 1px solid var(--wiki-light-border);
+
+    padding: 12px;
+    margin-top: 20px;
+
+    font-size: 12px;
+    color: var(--wiki-muted);
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.wiki-footer {
+    max-width: 1550px;
+    margin: 20px auto 0;
+    padding: 25px 30px 35px;
+
+    color: var(--wiki-muted);
+    font-size: 12px;
+}
+
+.wiki-footer hr {
+    border: none;
+    border-top: 1px solid var(--wiki-border);
+    margin-bottom: 15px;
+}
+
+.wiki-footer p {
+    margin: 6px 0;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .page-layout {
+        grid-template-columns: 165px minmax(0, 1fr) 245px;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .article-heading h1 {
+        font-size: 30px;
+    }
+
+    .wiki-header {
+        padding: 12px 20px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE AND SMALL TABLETS
+========================================== */
+
+@media screen and (max-width: 850px) {
+
+    .wiki-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: none;
+        order: 3;
+    }
+
+    .header-links {
+        margin-left: auto;
+    }
+
+    .page-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding: 15px 20px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        position: static;
+        padding-top: 0;
+    }
+
+    .side-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .right-sidebar {
+        display: none;
+    }
+
+    .mobile-infobox {
+        display: block;
+        float: right;
+
+        width: 280px;
+        max-width: 48%;
+
+        margin: 5px 0 18px 18px;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE PHONES
+========================================== */
+
+@media screen and (max-width: 550px) {
+
+    body {
+        font-size: 13px;
+    }
+
+    .wiki-header {
+        padding: 12px 15px;
+    }
+
+    .wiki-symbol {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .wiki-name {
+        font-size: 18px;
+    }
+
+    .header-links {
+        display: none;
+    }
+
+    .page-layout {
+        padding: 12px 15px;
+    }
+
+    .article-heading h1 {
+        font-size: 28px;
+    }
+
+    article h2 {
+        font-size: 21px;
+    }
+
+    article p {
+        font-size: 13px;
+    }
+
+    .mobile-infobox {
+        float: none;
+        width: 100%;
+        max-width: 350px;
+
+        margin: 20px auto;
+    }
+
+    .toc {
+        display: block;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .faith-tags {
+        gap: 6px;
+    }
+
+    .wiki-footer {
+        padding: 20px 15px;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media screen and (max-width: 350px) {
+
+    .article-heading h1 {
+        font-size: 24px;
+    }
+
+    .wiki-name {
+        font-size: 16px;
+    }
+
+    .infobox th,
+    .infobox td {
+        font-size: 12px;
+        padding: 6px 3px;
+    }
+
+}
